@@ -14,7 +14,7 @@ import {
 })
 export class DefaultLayout {
   readonly headerConfig: HeaderConfig = {
-    title: 'FHSS Starter App',
+    title: 'Cubing App',
     menu: [{ text: 'Home', path: '/' }],
   };
 }

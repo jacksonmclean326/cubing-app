@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 import { options, seed } from './seed';
 import { parseArgs } from 'node:util';

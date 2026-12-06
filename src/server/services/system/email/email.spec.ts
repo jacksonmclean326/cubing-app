@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { sendEmail } from './email';
@@ -7,7 +7,7 @@ import { EmailClientProvider } from '../../../clients/providers/email.pvdr';
 
 vi.mock('../../../../env', () => ({
   getEnv: () => ({
-    APP_NAME: 'fhss-starter-app',
+    APP_NAME: 'cubing-app',
     ENVIRONMENT: 'dev',
   }),
   checkTestEnv: () => false,

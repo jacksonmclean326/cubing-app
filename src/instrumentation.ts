@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 import 'dotenv/config';
 import { NodeSDK } from '@opentelemetry/sdk-node';

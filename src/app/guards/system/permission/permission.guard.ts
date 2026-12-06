@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../../../services/auth/auth.service';

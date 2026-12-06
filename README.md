@@ -1,7 +1,13 @@
-# FHSS Starter App
+# Cubing Record Tracker
 
-_When starting a new project repo in GitHub, use this repository as the template._
+A simple app built to stretch my abilities and replace the spreadsheets I currently use. It helps you keep track of your personal-best times alongside your official competition times.
 
-This is the starter app for FHSS web applications.
+## Run locally
 
-For instructions on how to get started developing, or in-depth documentation on functionality and relevant technologies, go to the [Docs Repo](https://github.com/FHSS-Web-Team/Documentation)
+1. Clone this repository and open it in a Dev Container.
+2. Copy `.example.env` to `.env` and fill in any required values.
+3. Start the app:
+
+   ```bash
+   npm start
+   ```

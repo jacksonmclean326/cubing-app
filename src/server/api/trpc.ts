@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 import { initTRPC, TRPCError } from '@trpc/server';
 import { CreateFastifyContextOptions } from '@trpc/server/adapters/fastify';

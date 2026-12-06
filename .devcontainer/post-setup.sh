@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fhss-synced-file
+
 
 set -euo pipefail
 exec >/tmp/post-setup.full.log 2>&1
@@ -37,13 +37,9 @@ start_proxy() {
 }
 
 wait_for_tcp db 5432 "db"
-wait_for_tcp file 23646 "seaweedfs"
-wait_for_tcp email 8025 "mailpit"
 
 start_proxy 5432 db 5432 /tmp/db-proxy.log
-start_proxy 23646 file 23646 /tmp/file-proxy.log
-start_proxy 8025 email 8025 /tmp/email-proxy.log
 
 echo "After startup:"
-ss -lnt | grep -E '5432|23646|8025' || true
+ss -lnt | grep -E '5432' || true
 ps -ef | grep socat | grep -v grep || true 

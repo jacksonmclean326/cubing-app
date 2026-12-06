@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 type Ok<T> = { ok: true; value: T };
 type Err<E = unknown> = { ok: false; error: E };

@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { effectivePermissions } from './permission';

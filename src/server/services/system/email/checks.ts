@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 import z from 'zod';
 import { err, ok, Result } from '../../../../utils/result';

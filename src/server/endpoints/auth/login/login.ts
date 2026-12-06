@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 import { RouteHandlerMethod } from 'fastify';
 import { forceRelativeUri } from '../../../utils/urls/urls';

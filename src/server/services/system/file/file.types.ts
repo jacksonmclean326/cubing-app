@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 import Stream from 'node:stream';
 

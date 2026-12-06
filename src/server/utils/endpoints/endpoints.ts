@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 import { FastifyRequest, FastifyReply } from 'fastify';
 import { verifyAuthCookie } from '../../services/system/auth/auth';

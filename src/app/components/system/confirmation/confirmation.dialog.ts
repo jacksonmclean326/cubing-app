@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 import { Component, inject, Injectable } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
@@ -29,7 +29,7 @@ type ConfirmationResult<C extends ConfirmationConfig | undefined> = C extends {
   : boolean;
 
 @Component({
-  selector: 'fhss-confirmation',
+  selector: 'app-confirmation',
   imports: [MatDialogModule, MatButtonModule],
   templateUrl: './confirmation.dialog.html',
   styleUrl: './confirmation.dialog.scss',

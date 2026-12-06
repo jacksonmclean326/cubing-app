@@ -1,4 +1,4 @@
-// fhss-synced-file
+
 
 import { checkTestEnv, getEnv } from '../../../../env';
 import { err, ok } from '../../../../utils/result';

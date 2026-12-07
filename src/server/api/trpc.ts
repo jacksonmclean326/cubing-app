@@ -106,12 +106,10 @@ const procedure = t.procedure.use(tracingMiddleware).use(errorMiddleware);
 export const publicProcedure = procedure.use(({ meta, next }) => {
   const feature = meta?.implementsFeature;
 
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (!feature) {
     return next();
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (FEATURE_FLAGS[feature]) {
     return next();
   }

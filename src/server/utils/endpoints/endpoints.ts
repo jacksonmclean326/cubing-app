@@ -62,7 +62,6 @@ export function authorizedEndpoint(
 
 export function featureEndpoint(implementsFeature: Feature) {
   return async (_request: FastifyRequest, reply: FastifyReply) => {
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!FEATURE_FLAGS[implementsFeature]) {
       reply.code(404).send('Not Found');
     }

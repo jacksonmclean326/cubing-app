@@ -12,6 +12,5 @@ export const featureMatch: (implementsFeature: Feature) => CanMatchFn =
   (implementsFeature: Feature) => async () => {
     const featureService = inject(FeatureService);
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     return (await featureService.ready())[implementsFeature] ?? false;
   };

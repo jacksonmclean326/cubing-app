@@ -11,14 +11,14 @@ async function main() {
   const { values } = parseArgs({ options: helpOptions });
 
   if (values.help) {
-    const entries = Object.entries(options) as [string, OptionDefinition][];
+    const entries: [string, OptionDefinition][] = Object.entries(options);
 
     const rows = entries.map(([key, value]) => {
       const shortPart = value.short ? `${value.short}, ` : '';
 
       return {
         short: shortPart,
-        long: `${key}`,
+        long: key,
         type: `(${value.type})`,
         description: value.description,
       };
@@ -30,14 +30,14 @@ async function main() {
       type: Math.max(...rows.map(r => r.type.length)),
     };
 
-    let optionString = rows
+    const optionString = rows
       .map(
         r =>
           '  ' +
-          `${r.short.padEnd(widths.short)}` +
-          `${r.long.padEnd(widths.long + 2)}` +
-          `${r.type.padEnd(widths.type + 2)}` +
-          `${r.description}`
+          r.short.padEnd(widths.short) +
+          r.long.padEnd(widths.long + 2) +
+          r.type.padEnd(widths.type + 2) +
+          r.description
       )
       .join('\n');
 
@@ -60,7 +60,7 @@ main()
   .then(async () => {
     await db.$client.end();
   })
-  .catch(async e => {
+  .catch(async (e: unknown) => {
     console.error(e);
     await db.$client.end();
     process.exit(1);

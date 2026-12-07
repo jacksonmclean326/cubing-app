@@ -1,5 +1,3 @@
-
-
 import { userTable } from '../../db/schema/user';
 
 type MaybePromise<T> = T | Promise<T>;

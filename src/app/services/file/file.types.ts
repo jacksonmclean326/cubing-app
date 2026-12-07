@@ -1,5 +1,3 @@
-
-
 import { err as _err, ok as _ok, Result } from '../../../utils/result';
 
 export type FileData = {

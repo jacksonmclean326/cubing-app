@@ -1,5 +1,3 @@
-
-
 import z from 'zod';
 
 export type ByuApiEnv = z.infer<typeof byuApiEnvSchema>;
@@ -15,9 +13,7 @@ export type SimpleToken = {
 };
 
 export type ClientRequestError =
-  | TokenRequestError
-  | RequestError
-  | ResponseValidationError;
+  TokenRequestError | RequestError | ResponseValidationError;
 export type TokenRequestError =
   `"${RequestError}" Error when requesting BYU api token`;
 export type RequestError =

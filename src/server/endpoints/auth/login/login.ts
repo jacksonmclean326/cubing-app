@@ -1,5 +1,3 @@
-
-
 import { RouteHandlerMethod } from 'fastify';
 import { forceRelativeUri } from '../../../utils/urls/urls';
 import { getEnv } from '../../../../env';

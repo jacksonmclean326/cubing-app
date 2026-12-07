@@ -1,5 +1,3 @@
-
-
 import { RouteHandlerMethod } from 'fastify';
 import { getEnv } from '../../../../env';
 import {

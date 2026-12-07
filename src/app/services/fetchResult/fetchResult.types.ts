@@ -1,5 +1,3 @@
-
-
 export type FetchError =
   | {
       kind: 'http';

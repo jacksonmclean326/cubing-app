@@ -1,5 +1,3 @@
-
-
 import { RouteHandlerMethod } from 'fastify';
 import { getBaseLogger } from '../../utils/logger/logger';
 import { pingEnabledClients } from '../../clients/client.checks';

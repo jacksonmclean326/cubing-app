@@ -1,5 +1,3 @@
-
-
 /**
  * Allows developers to run certain functionality as
  * part of the application ready check.

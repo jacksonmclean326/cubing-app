@@ -1,5 +1,3 @@
-
-
 import { Result } from '../../../utils/result';
 
 export type ResolverDef = {

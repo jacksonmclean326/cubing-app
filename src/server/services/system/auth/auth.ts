@@ -1,5 +1,3 @@
-
-
 import { createSecretKey, KeyObject } from 'crypto';
 import { jwtVerify, SignJWT } from 'jose';
 import { getEnv } from '../../../../env';

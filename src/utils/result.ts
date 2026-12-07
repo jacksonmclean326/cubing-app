@@ -1,5 +1,3 @@
-
-
 type Ok<T> = { ok: true; value: T };
 type Err<E = unknown> = { ok: false; error: E };
 export type Result<T, E> = Ok<T> | Err<E>;

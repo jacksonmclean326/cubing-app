@@ -1,5 +1,3 @@
-
-
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { effectivePermissions } from './permission';
 import type { Permission, Role } from '../../../../db/schema/user';

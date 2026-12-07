@@ -1,5 +1,3 @@
-
-
 /**
  * Allows developers to run certain functionality when
  * the application starts on production.

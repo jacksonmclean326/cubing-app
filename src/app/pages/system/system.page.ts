@@ -1,5 +1,3 @@
-
-
 import { Component, inject, ViewEncapsulation } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatAnchor } from '@angular/material/button';

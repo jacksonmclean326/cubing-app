@@ -1,5 +1,3 @@
-
-
 /**
  * Determines if the provided error object represents an S3 "Not Found" error.
  *

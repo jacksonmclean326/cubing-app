@@ -1,5 +1,3 @@
-
-
 import { FastifyInstance } from 'fastify';
 
 /**

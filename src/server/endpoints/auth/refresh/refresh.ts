@@ -1,5 +1,3 @@
-
-
 import { RouteHandlerMethod } from 'fastify';
 import {
   setAuthCookie,

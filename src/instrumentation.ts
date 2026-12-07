@@ -1,5 +1,3 @@
-
-
 import 'dotenv/config';
 import { NodeSDK } from '@opentelemetry/sdk-node';
 import { resourceFromAttributes } from '@opentelemetry/resources';

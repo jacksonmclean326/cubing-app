@@ -1,5 +1,3 @@
-
-
 import { Result, ok, err } from '../../../../utils/result';
 import { ByuApiClientProvider } from '../../../clients/providers/byu.pvdr';
 import { getBaseLogger } from '../../../utils/logger/logger';

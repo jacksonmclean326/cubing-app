@@ -1,5 +1,3 @@
-
-
 import { CanMatchFn } from '@angular/router';
 import type { Feature } from '../../../../features';
 import { inject } from '@angular/core';

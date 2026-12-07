@@ -1,5 +1,3 @@
-
-
 import { createSecretKey } from 'crypto';
 import { FastifyReply, FastifyRequest } from 'fastify';
 import { SignJWT } from 'jose';

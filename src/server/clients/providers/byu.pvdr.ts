@@ -1,5 +1,3 @@
-
-
 import { defineClientProvider } from '../client.types';
 import { ByuApiClient } from '../internal/byu-api/byu-api.client';
 import { byuApiEnvSchema } from '../internal/byu-api/byu-api.types';

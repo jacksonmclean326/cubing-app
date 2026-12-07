@@ -1,5 +1,3 @@
-
-
 /**
  * Ensures that the provided URI is a relative URI.
  *

@@ -1,5 +1,3 @@
-
-
 import { ByuAccountType } from '../../../../db/schema/user';
 import { ClientRequestError } from '../../../clients/internal/byu-api/byu-api.types';
 

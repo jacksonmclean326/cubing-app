@@ -1,5 +1,3 @@
-
-
 import { RouteHandlerMethod } from 'fastify';
 import { effectivePermissions } from '../../../services/system/permission/permission';
 import { verifyAuthCookie } from '../../../services/system/auth/auth';

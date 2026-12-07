@@ -1,5 +1,3 @@
-
-
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { sendEmail } from './email';
 import { err, ok } from '../../../../utils/result';

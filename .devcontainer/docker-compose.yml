@@ -12,6 +12,8 @@ services:
     networks:
       - dev-network
     command: sleep infinity
+    security_opt:
+      - seccomp:unconfined
 
   db:
     image: postgres:18

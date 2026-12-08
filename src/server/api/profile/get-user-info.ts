@@ -17,11 +17,11 @@ const output = z.object({
   wcaApiId: z.number(),
   name: z.string(),
   url: z.string(),
-  avatar: {
+  avatar: z.object({
     url: z.string(),
     thumbUrl: z.string().nullable(),
-  },
-  ranking: personsApiResult.nullable(),
+  }),
+  records: personsApiResult.nullable(),
 });
 
 export const getUserInfo = publicProcedure
@@ -59,7 +59,7 @@ export const getUserInfo = publicProcedure
             status: response.status,
             msg: response.statusText,
           });
-          return { ...user, ranking: null };
+          return { ...user, records: null };
         }
 
         raw = await response.json();
@@ -68,9 +68,9 @@ export const getUserInfo = publicProcedure
         throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR' });
       }
 
-      const result = personsApiResult.parse(raw);
+      const records = personsApiResult.parse(raw);
 
-      return { ...user, ranking: result };
+      return { ...user, records };
     }
-    return { ...user, ranking: null };
+    return { ...user, records: null };
   });

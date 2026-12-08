@@ -23,7 +23,7 @@ export class ProfilePage {
   );
 
   debug = effect(() => {
-    const ranking = this.userResource.value()?.ranking ?? null;
-    console.log(ranking?.numberOfCompetitions);
+    const records = this.userResource.value()?.records ?? null;
+    console.log(records?.numberOfCompetitions);
   });
 }

@@ -6,6 +6,14 @@ const rank = z.object({
   country: z.number(),
 });
 
+const record = z.array(
+  z.object({
+    eventId: z.string(),
+    best: z.number(),
+    rank,
+  })
+);
+
 export const personsApiResult = z.object({
   numberOfChampionships: z.number(),
   numberOfCompetitions: z.number(),
@@ -15,19 +23,7 @@ export const personsApiResult = z.object({
     gold: z.number(),
   }),
   rank: z.object({
-    singles: z.array(
-      z.object({
-        eventId: z.string(),
-        best: z.number(),
-        rank,
-      })
-    ),
-    averages: z.array(
-      z.object({
-        eventId: z.string(),
-        best: z.number(),
-        rank,
-      })
-    ),
+    singles: record,
+    averages: record,
   }),
 });

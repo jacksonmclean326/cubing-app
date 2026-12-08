@@ -1,16 +1,17 @@
 import { RouteHandlerMethod } from 'fastify';
 import { forceRelativeUri } from '../../../utils/urls/urls';
 import { getRoleHomePage } from '../../../../utils/home-page/get-role-home-page';
-import { getByuAccount } from '../../../services/system/byu-account/byu-account';
 import { customOnLogin } from '../../../config/custom-on-login';
 import { setAuthCookie } from '../../../services/system/auth/auth';
 import {
   getTransactionCookie,
-  verifyResponse,
-} from '../../../services/system/oidc/oidc';
+  exchangeAuthorizationCode,
+} from '../../../services/system/oauth/oauth';
 import { getEnv } from '../../../../env';
 import db from '../../../../db';
-import { userTable } from '../../../../db/schema/user';
+import { User } from '../../../../db/schema/user';
+import { getWcaAccount } from '../../../services/system/wca/wca-account';
+import { Avatar } from '../../../../db/schema/core';
 
 const ssoEvent = {
   BASE: 'auth.sso',
@@ -28,21 +29,44 @@ export const authCallbackHandler: RouteHandlerMethod = async (req, res) => {
   try {
     const transaction = getTransactionCookie(req, res);
     const currentUrl = new URL(req.originalUrl, getEnv().SELF_URL);
-    const byuId = await verifyResponse(currentUrl, transaction);
+    const access_token = await exchangeAuthorizationCode(
+      currentUrl,
+      transaction
+    );
 
-    const byuRes = await getByuAccount('byu_id', byuId);
-    if (!byuRes.ok) throw new Error("Error getting the user's BYU account");
-    const byu = byuRes.value;
-    if (!byu) throw new Error('User BYU account not found');
+    const wcaRes = await getWcaAccount(access_token);
+    if (!wcaRes.ok) throw new Error("Error getting the user's WCA account");
+    const val = wcaRes.value;
+    if (!val) throw new Error('User WCA account not found');
+    const { avatar, ...wca } = val;
 
-    const data = { ...byu, lastLogin: new Date() };
+    const data = {
+      wcaApiId: wca.id,
+      name: wca.name,
+      url: wca.url,
+      gender: wca.gender,
+      wcaId: wca.wca_id,
+      countryIso2: wca.country_iso2,
+      lastLogin: new Date(),
+    };
     const [user] = await db
-      .insert(userTable)
+      .insert(User)
       .values(data)
-      .onConflictDoUpdate({ target: userTable.netId, set: data })
+      .onConflictDoUpdate({ target: User.wcaApiId, set: data })
       .returning();
 
     if (!user) throw new Error('Failed to upsert user');
+
+    const avatarData = {
+      url: avatar.url,
+      thumbUrl: avatar.thumb_url,
+      isDefault: avatar.is_default,
+      userId: user.id,
+    };
+    await db
+      .insert(Avatar)
+      .values(avatarData)
+      .onConflictDoUpdate({ target: Avatar.userId, set: avatarData });
 
     const customRedirect = await customOnLogin(user);
     const nextUri = forceRelativeUri(transaction.next);

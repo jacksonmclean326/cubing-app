@@ -7,7 +7,7 @@
 
 <ng-template #signinTemplate>
   <button class="signin" (click)="authenticated ? auth.logout() : auth.login()">
-    <span>{{ auth.preferredName() }}</span>
+    <span>{{ auth.wcaId() ?? auth.name() }}</span>
     <svg
       class="signin-icon"
       aria-hidden="true"

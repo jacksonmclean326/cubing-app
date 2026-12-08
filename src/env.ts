@@ -9,12 +9,7 @@ function numSchema(defaultNum: number) {
 }
 
 export function checkTestEnv() {
-  return (
-    process.env['NODE_ENV'] === 'test' ||
-    process.env['VITEST'] === 'true' ||
-    process.env['PLAYWRIGHT'] === 'true' ||
-    process.env['PLAYWRIGHT_TEST'] === '1'
-  );
+  return process.env['NODE_ENV'] === 'test' || process.env['VITEST'] === 'true';
 }
 
 export type Env = z.infer<typeof envSchema>;
@@ -28,9 +23,8 @@ export const envSchema = customEnv
 
     // AUTH
     JWT_SECRET: z.string().min(1),
-    OIDC_ISSUER_URL: z.url(urlOpts).optional(),
-    OIDC_CLIENT_ID: z.string().optional(),
-    OIDC_CLIENT_SECRET: z.string().optional(),
+    WCA_CLIENT_ID: z.string().optional(),
+    WCA_CLIENT_SECRET: z.string().optional(),
     ACCESS_TOKEN_TIMESPAN_SECONDS: numSchema(3600),
     REFRESH_TOKEN_TIMESPAN_SECONDS: numSchema(604800),
 
@@ -53,10 +47,8 @@ export const envSchema = customEnv
   .refine(
     env =>
       env.ENVIRONMENT !== 'prod' ||
-      (env.OIDC_ISSUER_URL !== undefined &&
-        env.OIDC_CLIENT_ID !== undefined &&
-        env.OIDC_CLIENT_SECRET !== undefined),
-    { error: `ENV vars "OIDC_*" must be defined` }
+      (env.WCA_CLIENT_ID !== undefined && env.WCA_CLIENT_SECRET !== undefined),
+    { error: `ENV vars "WCA_*" must be defined` }
   )
   .refine(
     env => {

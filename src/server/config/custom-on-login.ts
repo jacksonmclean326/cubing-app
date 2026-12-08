@@ -1,8 +1,8 @@
-import { userTable } from '../../db/schema/user';
+import { User } from '../../db/schema/user';
 
 type MaybePromise<T> = T | Promise<T>;
 export type CustomOnLogin = (
-  user: typeof userTable.$inferSelect
+  user: typeof User.$inferSelect
 ) => MaybePromise<string | null>;
 
 /**

@@ -1,5 +1,4 @@
 import { RouteHandlerMethod } from 'fastify';
-import { getEnv } from '../../../../env';
 import {
   clearAuthCookie,
   setAuthCookie,
@@ -21,11 +20,7 @@ export const logoutHandler: RouteHandlerMethod = async (req, res) => {
     }
     clearAuthCookie(res, 'proxy');
 
-    if (proxyCookie?.proxyUserId || getEnv().ENVIRONMENT !== 'prod') {
-      return await res.redirect('/');
-    }
-
-    return await res.redirect('https://cas.byu.edu/cas/logout');
+    return await res.redirect('/');
   } catch (err) {
     if (err instanceof Error) {
       req.log.error({

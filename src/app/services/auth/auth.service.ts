@@ -1,8 +1,6 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { z } from 'zod';
 import {
-  ByuAccountType,
-  byuAccountTypeEnum,
   Permission,
   permissionEnum,
   Role,
@@ -13,10 +11,9 @@ type AuthUser = z.infer<typeof authUserSchema>;
 
 const authUserSchema = z.object({
   id: z.string(),
-  netId: z.string(),
-  preferredFirstName: z.string(),
-  preferredLastName: z.string(),
-  accountType: z.enum(byuAccountTypeEnum.enumValues),
+  wcaApiId: z.number(),
+  wcaId: z.string().nullable(),
+  name: z.string(),
   roles: z.enum(roleEnum.enumValues).array(),
   effectivePermissions: z.enum(permissionEnum.enumValues).array(),
 });
@@ -49,10 +46,9 @@ export class AuthService {
 
   readonly authenticated = signal(false);
   readonly userId = signal<string | undefined>(undefined);
-  readonly netId = signal<string | undefined>(undefined);
-  readonly preferredFirstName = signal<string | undefined>(undefined);
-  readonly preferredLastName = signal<string | undefined>(undefined);
-  readonly accountType = signal<ByuAccountType | undefined>(undefined);
+  readonly wcaApiId = signal<number | undefined>(undefined);
+  readonly wcaId = signal<string | null | undefined>(undefined);
+  readonly name = signal<string | undefined>(undefined);
   readonly roles = signal(new Set<Role>());
   /**
    * Contains all of the user's permissions, meaning those explicitly given, as well as
@@ -62,26 +58,12 @@ export class AuthService {
    */
   readonly effectivePermissions = signal(new Set<Permission>());
 
-  /**
-   * Computes the user's preferred full name by concatenating the preferred first name
-   * and, if available, the preferred last name separated by a space.
-   * If the preferred first name is not set, an empty string is used.
-   * If the preferred last name is not set, only the first name is returned.
-   *
-   * @returns The computed preferred full name as a string.
-   */
-  readonly preferredName = computed(() => {
-    const prefLast = this.preferredLastName();
-    return `${this.preferredFirstName() ?? ''}${prefLast ? ` ${prefLast}` : ''}`;
-  });
-
   private resetAuthState() {
     this.authenticated.set(false);
     this.userId.set(undefined);
-    this.netId.set(undefined);
-    this.preferredFirstName.set(undefined);
-    this.preferredLastName.set(undefined);
-    this.accountType.set(undefined);
+    this.wcaApiId.set(undefined);
+    this.wcaId.set(undefined);
+    this.name.set(undefined);
     this.roles.set(new Set());
     this.effectivePermissions.set(new Set());
   }
@@ -89,10 +71,9 @@ export class AuthService {
   private setUser(user: AuthUser) {
     this.authenticated.set(true);
     this.userId.set(user.id);
-    this.netId.set(user.netId);
-    this.preferredFirstName.set(user.preferredFirstName);
-    this.preferredLastName.set(user.preferredLastName);
-    this.accountType.set(user.accountType);
+    this.wcaApiId.set(user.wcaApiId);
+    this.wcaId.set(user.wcaId);
+    this.name.set(user.name);
     this.roles.set(new Set(user.roles));
     this.effectivePermissions.set(new Set(user.effectivePermissions));
   }

@@ -2,14 +2,14 @@ import { FastifyRequest, FastifyReply } from 'fastify';
 import { verifyAuthCookie } from '../../services/system/auth/auth';
 import { effectivePermissions } from '../../services/system/permission/permission';
 import { Feature, FEATURE_FLAGS } from '../../../features';
-import { Permission, userTable } from '../../../db/schema/user';
+import { Permission, User } from '../../../db/schema/user';
 import db from '../../../db';
 import { eq } from 'drizzle-orm';
 
 declare module 'fastify' {
   // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
   interface FastifyRequest {
-    user: typeof userTable.$inferSelect | undefined;
+    user: typeof User.$inferSelect | undefined;
   }
 }
 
@@ -25,10 +25,7 @@ export async function authenticatedEndpoint(
   }
 
   const { sub: userId } = cookie;
-  const [user] = await db
-    .select()
-    .from(userTable)
-    .where(eq(userTable.id, userId));
+  const [user] = await db.select().from(User).where(eq(User.id, userId));
   if (!user) {
     reply.code(403).send('Forbidden');
     return;

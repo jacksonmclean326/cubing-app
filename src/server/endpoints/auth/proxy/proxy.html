@@ -276,7 +276,7 @@
   <body>
     <div class="container">
       <div class="header" role="banner">
-        <div class="title">Select a NetID to Proxy</div>
+        <div class="title">Select a WcaId to Proxy</div>
         <div class="subtitle">Search, sort, and proxy into a user account.</div>
       </div>
 
@@ -286,7 +286,7 @@
           <input
             id="search"
             type="search"
-            placeholder="Search by netID, name, BYU ID, role, permission…" />
+            placeholder="Search by wcaApiId, name, WCA ID, role, permission…" />
           <kbd class="kbd">/</kbd>
         </div>
       </div>
@@ -296,8 +296,8 @@
           <thead>
             <tr>
               <th scope="col">User</th>
-              <th scope="col">NetID</th>
-              <th scope="col">Account</th>
+              <th scope="col">wcaId</th>
+              <th scope="col">wcaApiId</th>
               <th scope="col">Roles</th>
               <th scope="col" style="text-align: right">Actions</th>
             </tr>
@@ -311,7 +311,7 @@
 
       <p id="results-info" class="footer-note">
         Tip: Press <strong>/</strong> to focus search. Use the copy button to
-        quickly copy a NetID.
+        quickly copy a WcaId.
       </p>
     </div>
   </body>
@@ -320,14 +320,8 @@
     const NEXT_URI = 'INJECT NEXT_URI';
 
     // === Utilities ===
-    const fullName = u => {
-      const first = u.preferredFirstName || u.firstName || '';
-      const last = u.preferredLastName || u.lastName || '';
-      const base = `${first} ${last}`.trim();
-      return base || u.netId || 'Unknown';
-    };
-    const buildProxyHref = netId => {
-      const base = `/auth/proxy?net_id=${encodeURIComponent(netId)}`;
+    const buildProxyHref = wcaApiId => {
+      const base = `/auth/proxy?wca_api_id=${encodeURIComponent(wcaApiId)}`;
       return NEXT_URI
         ? `${base}&next_uri=${encodeURIComponent(NEXT_URI)}`
         : base;
@@ -352,14 +346,9 @@
       if (!q) return true;
       const needle = q.toLowerCase();
       const hay = [
-        u.netId,
-        u.byuId,
-        u.firstName,
-        u.middleName,
-        u.lastName,
-        u.preferredFirstName,
-        u.preferredLastName,
-        u.accountType,
+        u.name,
+        u.wcaId,
+        u.wcaApiId,
         ...(u.roles || []),
         ...(u.permissions || []),
       ]
@@ -384,55 +373,72 @@
         const nameTd = document.createElement('td');
         nameTd.className = 'name';
         nameTd.setAttribute('data-label', 'User');
-        nameTd.innerHTML = `
-      <div>
-        <div style="font-weight:700">${fullName(u)}</div>
-        <div class="meta">
-          ${u.byuId ? `BYU ID: ${u.byuId}` : ''}
-        </div>
-      </div>
-    `;
+        const name = document.createElement('div');
+        name.style.fontWeight = '700';
+        name.textContent = u.name;
+        nameTd.appendChild(name);
 
-        const netTd = document.createElement('td');
-        netTd.setAttribute('data-label', 'NetID');
-        netTd.innerHTML = `
-      <div style="display:flex;align-items:center;gap:.5rem;">
-        <code style="font-weight:700">${u.netId || '—'}</code>
-        <button class="btn secondary" type="button" aria-label="Copy NetID ${u.netId}">
-          Copy
-        </button>
-      </div>
-    `;
+        const wcaIdTd = document.createElement('td');
+        wcaIdTd.setAttribute('data-label', 'WCA ID');
+        const wcaId = document.createElement('span');
+        wcaId.className = 'meta';
+        wcaId.textContent = u.wcaId ? `WCA ID: ${u.wcaId}` : '—';
+        wcaIdTd.appendChild(wcaId);
 
-        const acctTd = document.createElement('td');
-        acctTd.setAttribute('data-label', 'Account');
-        acctTd.innerHTML = `<span class="chip">${u.accountType || '—'}</span>`;
+        const wcaApiIdTd = document.createElement('td');
+        wcaApiIdTd.setAttribute('data-label', 'WCA API ID');
+        const apiIdWrapper = document.createElement('div');
+        apiIdWrapper.style.display = 'flex';
+        apiIdWrapper.style.alignItems = 'center';
+        apiIdWrapper.style.gap = '.5rem';
+        const apiId = document.createElement('code');
+        apiId.style.fontWeight = '700';
+        apiId.textContent = String(u.wcaApiId);
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'btn secondary';
+        copyBtn.type = 'button';
+        copyBtn.setAttribute('aria-label', `Copy WCA API ID ${u.wcaApiId}`);
+        copyBtn.textContent = 'Copy';
+        apiIdWrapper.append(apiId, copyBtn);
+        wcaApiIdTd.appendChild(apiIdWrapper);
 
         const rolesTd = document.createElement('td');
         rolesTd.setAttribute('data-label', 'Roles');
         const roles = (u.roles || []).slice(0, 3);
-        rolesTd.innerHTML = roles.length
-          ? `<div class="roles">${roles.map(r => `<span class="chip">${r}</span>`).join(' ')}</div>`
-          : `<span class="meta">—</span>`;
+        if (roles.length) {
+          const rolesWrapper = document.createElement('div');
+          rolesWrapper.className = 'roles';
+          for (const role of roles) {
+            const roleChip = document.createElement('span');
+            roleChip.className = 'chip';
+            roleChip.textContent = role;
+            rolesWrapper.appendChild(roleChip);
+          }
+          rolesTd.appendChild(rolesWrapper);
+        } else {
+          const noRoles = document.createElement('span');
+          noRoles.className = 'meta';
+          noRoles.textContent = '—';
+          rolesTd.appendChild(noRoles);
+        }
 
         const actTd = document.createElement('td');
         actTd.className = 'actions';
         actTd.setAttribute('data-label', 'Actions');
-        actTd.innerHTML = `
-      <a class="btn" href="${buildProxyHref(u.netId)}" aria-label="Proxy into ${u.netId}">
-        Proxy
-      </a>
-    `;
+        const proxyLink = document.createElement('a');
+        proxyLink.className = 'btn';
+        proxyLink.href = buildProxyHref(u.wcaApiId);
+        proxyLink.setAttribute('aria-label', `Proxy into ${u.name}`);
+        proxyLink.textContent = 'Proxy';
+        actTd.appendChild(proxyLink);
 
-        // wire copy button
-        const copyBtn = netTd.querySelector('button');
         copyBtn.addEventListener('click', async () => {
-          const ok = await copy(u.netId || '');
+          const ok = await copy(String(u.wcaApiId));
           copyBtn.textContent = ok ? 'Copied!' : 'Copy';
           if (ok) setTimeout(() => (copyBtn.textContent = 'Copy'), 1200);
         });
 
-        tr.append(nameTd, netTd, acctTd, rolesTd, actTd);
+        tr.append(nameTd, wcaIdTd, wcaApiIdTd, rolesTd, actTd);
         frag.appendChild(tr);
       }
       rowsEl.appendChild(frag);

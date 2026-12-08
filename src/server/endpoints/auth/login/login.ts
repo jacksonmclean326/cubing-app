@@ -4,7 +4,7 @@ import { getEnv } from '../../../../env';
 import {
   getAuthorizationRequest,
   setTransactionCookie,
-} from '../../../services/system/oidc/oidc';
+} from '../../../services/system/oauth/oauth';
 
 type Query = Partial<Record<string, string>>;
 const loginEvent = {
@@ -31,7 +31,7 @@ export const loginHandler: RouteHandlerMethod = async (req, res) => {
     const nextUri = forceRelativeUri(next_uri);
 
     if (
-      !getEnv().OIDC_ISSUER_URL &&
+      !getEnv().WCA_CLIENT_SECRET &&
       (getEnv().ENVIRONMENT === 'dev' || getEnv().ENVIRONMENT === 'staging')
     ) {
       logger.info({
@@ -43,15 +43,14 @@ export const loginHandler: RouteHandlerMethod = async (req, res) => {
       );
     }
 
-    const { redirectUrl, code_verifier, state, nonce } =
-      await getAuthorizationRequest();
+    const { redirectUrl, state } = getAuthorizationRequest();
 
-    setTransactionCookie(res, code_verifier, state, nonce, nextUri);
+    setTransactionCookie(res, state, nextUri);
 
     logger.info({
       eventName: loginEvent.SUCCEEDED,
       nextUri,
-      authMethod: 'oidc',
+      authMethod: 'oauth',
       msg: 'Login Succeeded',
     });
     res.redirect(redirectUrl);

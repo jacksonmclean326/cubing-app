@@ -4,7 +4,7 @@ import pino from 'pino';
 import { proxyHandler } from './proxy';
 import { getEnv } from '../../../../env';
 import db from '../../../../db';
-import { userTable } from '../../../../db/schema/user';
+import { User } from '../../../../db/schema/user';
 import { forceRelativeUri } from '../../../utils/urls/urls';
 import { getRoleHomePage } from '../../../../utils/home-page/get-role-home-page';
 import { customOnLogin } from '../../../config/custom-on-login';
@@ -99,7 +99,7 @@ describe('proxyHandler', () => {
     vi.mocked(setAuthCookie).mockResolvedValue(undefined);
   });
 
-  it('prod: redirects /404 when net_id is missing', async () => {
+  it('prod: redirects /404 when wca_api_id is missing', async () => {
     vi.mocked(getEnv).mockReturnValue({
       ENVIRONMENT: 'prod',
     } as ReturnType<typeof getEnv>);
@@ -113,8 +113,8 @@ describe('proxyHandler', () => {
     expect(db.select).not.toHaveBeenCalled();
   });
 
-  it('dev: shows helper page when net_id is missing', async () => {
-    const users = [{ id: 'u1', netId: 'abc123' }];
+  it('dev: shows helper page when wca_api_id is missing', async () => {
+    const users = [{ id: 'u1', wca_api_id: '123' }];
     mockDatabaseResults(users);
 
     const req = mockRequest({});
@@ -124,7 +124,7 @@ describe('proxyHandler', () => {
 
     expect(res.redirect).not.toHaveBeenCalled();
     expect(db.select).toHaveBeenCalledOnce();
-    expect(queryBuilders[0]?.from).toHaveBeenCalledWith(userTable);
+    expect(queryBuilders[0]?.from).toHaveBeenCalledWith(User);
     expect(res.type).toHaveBeenCalledWith('text/html; charset=utf-8');
     expect(res.send).toHaveBeenCalledWith(
       expect.stringContaining(JSON.stringify(users))
@@ -137,7 +137,7 @@ describe('proxyHandler', () => {
     } as ReturnType<typeof getEnv>);
     vi.mocked(verifyAuthCookie).mockResolvedValue(null);
 
-    const req = mockRequest({ net_id: 'proxy1' });
+    const req = mockRequest({ wca_api_id: '1' });
     const res = mockReply();
 
     await proxyHandler.call({} as any, req, res);
@@ -149,13 +149,13 @@ describe('proxyHandler', () => {
   it('redirects /404 when proxy user is not found', async () => {
     mockDatabaseResults([]);
 
-    const req = mockRequest({ net_id: 'missing' });
+    const req = mockRequest({ wca_api_id: 'missing' });
     const res = mockReply();
 
     await proxyHandler.call({} as any, req, res);
 
     expect(db.select).toHaveBeenCalledOnce();
-    expect(queryBuilders[0]?.from).toHaveBeenCalledWith(userTable);
+    expect(queryBuilders[0]?.from).toHaveBeenCalledWith(User);
     expect(queryBuilders[0]?.where).toHaveBeenCalledOnce();
     expect(res.redirect).toHaveBeenCalledWith('/404');
   });
@@ -171,7 +171,7 @@ describe('proxyHandler', () => {
     vi.mocked(forceRelativeUri).mockReturnValue('/next');
     vi.mocked(getRoleHomePage).mockReturnValue('/home');
 
-    const req = mockRequest({ net_id: 'proxy1', next_uri: '/next' });
+    const req = mockRequest({ wca_api_id: '1', next_uri: '/next' });
     const res = mockReply();
 
     await proxyHandler.call({} as any, req, res);
@@ -195,7 +195,7 @@ describe('proxyHandler', () => {
     vi.mocked(forceRelativeUri).mockReturnValue(undefined);
     vi.mocked(getRoleHomePage).mockReturnValue('/home');
 
-    const req = mockRequest({ net_id: 'proxy1' });
+    const req = mockRequest({ wca_api_id: '1' });
     const res = mockReply();
 
     await proxyHandler.call({} as any, req, res);
@@ -214,7 +214,7 @@ describe('proxyHandler', () => {
     vi.mocked(forceRelativeUri).mockReturnValue(undefined);
     vi.mocked(getRoleHomePage).mockReturnValue(undefined);
 
-    const req = mockRequest({ net_id: 'proxy1' });
+    const req = mockRequest({ wca_api_id: '1' });
     const res = mockReply();
 
     await proxyHandler.call({} as any, req, res);
@@ -222,7 +222,7 @@ describe('proxyHandler', () => {
     expect(res.redirect).toHaveBeenCalledWith('/');
   });
 
-  it('dev: skips permission checks when net_id present and logs in proxy user', async () => {
+  it('dev: skips permission checks when wca_api_id present and logs in proxy user', async () => {
     vi.mocked(verifyAuthCookie).mockResolvedValue({
       sub: 'requester-id',
     } as Awaited<ReturnType<typeof verifyAuthCookie>>);
@@ -231,7 +231,7 @@ describe('proxyHandler', () => {
       [{ id: 'proxy-id', roles: ['user'] }]
     );
 
-    const req = mockRequest({ net_id: 'proxy1' });
+    const req = mockRequest({ wca_api_id: '1' });
     const res = mockReply();
 
     await proxyHandler.call({} as any, req, res);
@@ -266,7 +266,7 @@ describe('proxyHandler', () => {
       [{ id: 'proxy-id', roles: ['admin'] }]
     );
 
-    const req = mockRequest({ net_id: 'proxy1' });
+    const req = mockRequest({ wca_api_id: '1' });
     const res = mockReply();
 
     await proxyHandler.call({} as any, req, res);

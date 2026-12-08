@@ -3,7 +3,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import pino from 'pino';
 import { sessionHandler } from './session';
 import db from '../../../../db';
-import { userTable } from '../../../../db/schema/user';
+import { User } from '../../../../db/schema/user';
 import { verifyAuthCookie } from '../../../services/system/auth/auth';
 import { effectivePermissions } from '../../../services/system/permission/permission';
 
@@ -97,7 +97,7 @@ describe('sessionHandler', () => {
     await expect(sessionHandler.call({} as any, req, res)).resolves.toBeNull();
 
     expect(db.select).toHaveBeenCalledOnce();
-    expect(query.from).toHaveBeenCalledWith(userTable);
+    expect(query.from).toHaveBeenCalledWith(User);
     expect(query.where).toHaveBeenCalledOnce();
     expect(effectivePermissions).not.toHaveBeenCalled();
   });
@@ -105,31 +105,27 @@ describe('sessionHandler', () => {
   it('returns the session payload with effective permissions converted to an array', async () => {
     const user = {
       id: 'user-123',
-      netId: 'abc123',
-      preferredFirstName: 'Taylor',
-      preferredLastName: 'User',
-      accountType: 'Student',
+      wcaId: 'abc123',
+      name: 'Taylor',
       roles: ['admin'],
-      permissions: ['do_stuff'],
+      permissions: ['manage_events'],
     };
 
     vi.mocked(verifyAuthCookie).mockImplementation(async (_req, type) =>
       type === 'refresh' ? ({ sub: user.id } as never) : null
     );
     const query = mockUserQuery([user]);
-    vi.mocked(effectivePermissions).mockReturnValue(new Set(['do_stuff']));
+    vi.mocked(effectivePermissions).mockReturnValue(new Set(['manage_events']));
 
     const req = mockRequest();
     const res = mockReply();
 
     await expect(sessionHandler.call({} as any, req, res)).resolves.toEqual({
       id: user.id,
-      netId: user.netId,
-      preferredFirstName: user.preferredFirstName,
-      preferredLastName: user.preferredLastName,
-      accountType: user.accountType,
+      wcaId: user.wcaId,
+      name: user.name,
       roles: user.roles,
-      effectivePermissions: ['do_stuff'],
+      effectivePermissions: ['manage_events'],
     });
 
     expect(query.where).toHaveBeenCalledOnce();
@@ -142,10 +138,8 @@ describe('sessionHandler', () => {
   it('uses the proxy cookie when the refresh cookie is missing', async () => {
     const user = {
       id: 'proxy-user',
-      netId: 'abc123',
-      preferredFirstName: 'Taylor',
-      preferredLastName: 'User',
-      accountType: 'Student',
+      wcaId: 'abc123',
+      name: 'Taylor',
       roles: [],
       permissions: [],
     };
@@ -163,7 +157,6 @@ describe('sessionHandler', () => {
       sessionHandler.call({} as any, req, res)
     ).resolves.toMatchObject({
       id: user.id,
-      accountType: user.accountType,
     });
 
     expect(verifyAuthCookie).toHaveBeenCalledWith(req, 'proxy');

@@ -7,7 +7,7 @@ import { trace, SpanStatusCode } from '@opentelemetry/api';
 import { FastifyBaseLogger } from 'fastify';
 import { verifyAuthCookie } from '../services/system/auth/auth';
 import db from '../../db';
-import { Permission, userTable } from '../../db/schema/user';
+import { Permission, User } from '../../db/schema/user';
 import { eq } from 'drizzle-orm';
 
 type Context = {
@@ -132,10 +132,7 @@ export const authenticatedProcedure = publicProcedure.use(
       });
     }
 
-    const [user] = await db
-      .select()
-      .from(userTable)
-      .where(eq(userTable.id, ctx.userId));
+    const [user] = await db.select().from(User).where(eq(User.id, ctx.userId));
     if (!user) {
       throw new TRPCError({ code: 'UNAUTHORIZED' });
     }

@@ -52,17 +52,13 @@ describe('logoutHandler', () => {
     expect(res.redirect).toHaveBeenCalledWith('/');
   });
 
-  it('redirects to CAS logout in prod', async () => {
-    vi.mocked(getEnv).mockReturnValue({
-      ENVIRONMENT: 'prod',
-    } as ReturnType<typeof getEnv>);
-
+  it('redirects to home in prod', async () => {
     const req = mockRequest();
     const res = mockReply();
 
     await logoutHandler.call({} as any, req, res);
 
-    expect(res.redirect).toHaveBeenCalledWith('https://cas.byu.edu/cas/logout');
+    expect(res.redirect).toHaveBeenCalledWith('/');
   });
 
   it('restores the original user when a proxy cookie includes proxyUserId', async () => {

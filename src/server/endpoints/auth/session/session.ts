@@ -2,7 +2,7 @@ import { RouteHandlerMethod } from 'fastify';
 import { effectivePermissions } from '../../../services/system/permission/permission';
 import { verifyAuthCookie } from '../../../services/system/auth/auth';
 import db from '../../../../db';
-import { userTable } from '../../../../db/schema/user';
+import { User } from '../../../../db/schema/user';
 import { eq } from 'drizzle-orm';
 
 /**
@@ -16,18 +16,14 @@ export const sessionHandler: RouteHandlerMethod = async (req, res) => {
     const cookie = refreshCookie ?? proxyCookie;
     if (cookie === null) return null;
 
-    const [user] = await db
-      .select()
-      .from(userTable)
-      .where(eq(userTable.id, cookie.sub));
+    const [user] = await db.select().from(User).where(eq(User.id, cookie.sub));
     if (!user) return null;
 
     return {
       id: user.id,
-      netId: user.netId,
-      preferredFirstName: user.preferredFirstName,
-      preferredLastName: user.preferredLastName,
-      accountType: user.accountType,
+      wcaId: user.wcaId,
+      wcaApiId: user.wcaApiId,
+      name: user.name,
       roles: user.roles,
       effectivePermissions: Array.from(
         effectivePermissions(user.roles, user.permissions)

@@ -11,9 +11,15 @@ import {
 import pickerPage from './proxy.html?raw';
 import db from '../../../../db';
 import { eq } from 'drizzle-orm';
-import { userTable } from '../../../../db/schema/user';
+import { User } from '../../../../db/schema/user';
 
 type Query = Partial<Record<string, string>>;
+function serializeForInlineScript(value: unknown): string {
+  const json = JSON.stringify(value);
+  // if (json === undefined) throw new Error('Unable to serialize proxy page data');
+  return json.replace(/</g, '\\u003c');
+}
+
 const proxyEvent = {
   BASE: 'auth.proxy',
   STARTED: 'auth.proxy.started',
@@ -23,7 +29,7 @@ const proxyEvent = {
 
 /**
  * A route handler for proxy authentication.
- * Handler expects net_id query parameter to specify user-to-proxy.
+ * Handler expects wca_api_id query parameter to specify the user to proxy.
  */
 export const proxyHandler: RouteHandlerMethod = async (req, res) => {
   const logger = req.log;
@@ -35,48 +41,52 @@ export const proxyHandler: RouteHandlerMethod = async (req, res) => {
 
   try {
     const onProd = getEnv().ENVIRONMENT === 'prod';
-    const { net_id, next_uri } = req.query as Query;
+    const { wca_api_id, next_uri } = req.query as Query;
     const nextUri = forceRelativeUri(next_uri);
 
     const refreshCookie = await verifyAuthCookie(req, 'refresh');
 
     const user =
       refreshCookie &&
-      ((
-        await db
-          .select()
-          .from(userTable)
-          .where(eq(userTable.id, refreshCookie.sub))
-      ).at(0) ??
+      ((await db.select().from(User).where(eq(User.id, refreshCookie.sub))).at(
+        0
+      ) ??
         null);
 
     if (onProd) {
-      if (!net_id || !user?.canProxyUntil || user.canProxyUntil < new Date()) {
+      if (
+        !wca_api_id ||
+        !user?.canProxyUntil ||
+        user.canProxyUntil < new Date()
+      ) {
         logger.error({
           eventName: proxyEvent.FAILED,
           msg: 'User not allowed to proxy',
           nextUri,
           userId: refreshCookie?.sub,
           userCanProxyUntil: user?.canProxyUntil,
-          netIdToProxy: net_id,
+          wcaApiIdToProxy: wca_api_id,
         });
         return await res.redirect('/404');
       }
-    } else if (!net_id) {
-      const users = await db.select().from(userTable);
+    } else if (!wca_api_id) {
+      const users = await db.select().from(User);
       return await res
         .type('text/html; charset=utf-8')
         .send(
           pickerPage
-            .replace(/'INJECT USERS'/, JSON.stringify(users))
-            .replace(/'INJECT NEXT_URI'/, JSON.stringify(nextUri))
+            .replace(/'INJECT USERS'/, serializeForInlineScript(users))
+            .replace(
+              /'INJECT NEXT_URI'/,
+              serializeForInlineScript(nextUri ?? null)
+            )
         );
     }
 
     const [proxiedUser] = await db
       .select()
-      .from(userTable)
-      .where(eq(userTable.netId, net_id));
+      .from(User)
+      .where(eq(User.wcaApiId, Number(wca_api_id)));
     if (!proxiedUser) return await res.redirect('/404');
 
     const customRedirect = await customOnLogin(proxiedUser);

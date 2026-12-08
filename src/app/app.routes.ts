@@ -2,8 +2,12 @@ import { Routes } from '@angular/router';
 import { HomePage } from './pages/home/home.page';
 import { DefaultLayout } from './layouts/default/default.layout';
 import { SystemPage } from './pages/system/system.page';
-import { featureMatch } from './guards/system/feature/feature.match';
-import { SeedingPage } from './pages/seeding/seeding.page';
+import { SearchPage } from './pages/search/search.page';
+import { ProfilePage } from './pages/profile/profile.page';
+import { AdminLayout } from './layouts/admin/admin.layout';
+import { EventsPage } from './pages/admin/events/events.page';
+import { permissionGuard } from './guards/system/permission/permission.guard';
+import { UsersPage } from './pages/admin/users/users.page';
 
 export const routes: Routes = [
   {
@@ -11,10 +15,24 @@ export const routes: Routes = [
     component: DefaultLayout,
     children: [
       { path: '', pathMatch: 'full', component: HomePage },
+      { path: 'search', component: SearchPage },
+      { path: 'profile/:userId', component: ProfilePage },
       {
-        path: 'seed',
-        component: SeedingPage,
-        canMatch: [featureMatch('FEATURE_SEEDING')],
+        path: 'admin',
+        component: AdminLayout,
+        children: [
+          {
+            path: 'events',
+            component: EventsPage,
+            canActivate: [permissionGuard(['manage_events'])],
+          },
+          {
+            path: 'users',
+            component: UsersPage,
+            canActivate: [permissionGuard(['manage_admins'])],
+          },
+          { path: '', pathMatch: 'full', redirectTo: 'events' },
+        ],
       },
       { path: '**', component: SystemPage },
     ],

@@ -9,7 +9,10 @@ import { tableDefault } from './default';
 
 export const roleEnum = pgEnum('role', ['admin']);
 export type Role = (typeof roleEnum.enumValues)[number];
-export const permissionEnum = pgEnum('permission', ['manage_events']);
+export const permissionEnum = pgEnum('permission', [
+  'manage_events',
+  'manage_admins',
+]);
 export type Permission = (typeof permissionEnum.enumValues)[number];
 
 export const User = snakeCase.table('user', {

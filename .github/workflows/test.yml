@@ -17,26 +17,12 @@ jobs:
     container:
       image: node:lts
 
-    # services:
-    #   postgres:
-    #     image: postgres:16
-    #     env:
-    #       POSTGRES_USER: postgres
-    #       POSTGRES_PASSWORD: postgres
-    #     options: >-
-    #       --health-cmd "pg_isready -U postgres"
-    #       --health-interval 5s
-    #       --health-timeout 5s
-    #       --health-retries 20
-
     env:
       APP_NAME: ci
       ENVIRONMENT: ci
       CI: true
       SELF_URL: http://localhost:4000
       NG_ALLOWED_HOSTS: localhost
-      # DATABASE_URL: postgresql://postgres:postgres@postgres:5432/testing
-      # SHADOW_DATABASE_URL: postgresql://postgres:postgres@postgres:5432/shadow
       NODE_OPTIONS: --max-old-space-size=4096
 
     steps:
@@ -56,12 +42,4 @@ jobs:
       - name: Build
         run: npx ng build --configuration=production
 
-      # - name: Create databases
-      #   env:
-      #     PGPASSWORD: postgres
-      #   run: |
-      #     apt-get update && apt-get install -y postgresql-client
-      #     createdb -h postgres -U postgres testing
-
-      # - run: npx drizzle-kit push
       - run: npx vitest run

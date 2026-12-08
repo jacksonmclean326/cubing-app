@@ -15,7 +15,8 @@ describe('ByuHeaderComponent', () => {
           provide: AuthService,
           useValue: {
             authenticated: () => false,
-            preferredName: () => '',
+            name: () => '',
+            wcaId: () => null,
             login: vi.fn(),
             logout: vi.fn(),
             effectivePermissions: () => new Set<string>(),

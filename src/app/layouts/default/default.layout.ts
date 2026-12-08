@@ -1,5 +1,5 @@
 import { RouterOutlet } from '@angular/router';
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, Signal } from '@angular/core';
 import { ByuFooterComponent } from '../../components/system/byu-footer/byu-footer.component';
 import {
   ByuHeaderComponent,
@@ -16,7 +16,7 @@ import { AuthService } from '../../services/auth/auth.service';
 export class DefaultLayout {
   private readonly authService = inject(AuthService);
 
-  readonly headerConfig: HeaderConfig = {
+  readonly headerConfig: Signal<HeaderConfig> = computed(() => ({
     title: 'Cubing App',
     menu: [
       { text: 'Home', path: '/' },
@@ -33,5 +33,5 @@ export class DefaultLayout {
         haveAll: true,
       },
     ],
-  };
+  }));
 }

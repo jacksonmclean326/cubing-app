@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-users',
@@ -7,5 +7,5 @@ import { Component, input } from '@angular/core';
   styleUrl: './users.page.scss',
 })
 export class UsersPage {
-  userId = input<string>();
+  // do stuff
 }

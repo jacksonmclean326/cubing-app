@@ -8,5 +8,6 @@ import { TRPC_CLIENT } from '../../utils/trpc.client';
   styleUrl: './search.page.scss',
 })
 export class SearchPage {
+  // eslint-disable-next-line @typescript-eslint/no-unused-private-class-members
   private readonly trpc = inject(TRPC_CLIENT);
 }

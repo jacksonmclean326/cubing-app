@@ -1,15 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ByuHeaderComponent } from './byu-header.component';
+import { HeaderComponent } from './header.component';
 import { AuthService } from '../../../services/auth/auth.service';
 
-describe('ByuHeaderComponent', () => {
-  let component: ByuHeaderComponent;
-  let fixture: ComponentFixture<ByuHeaderComponent>;
+describe('HeaderComponent', () => {
+  let component: HeaderComponent;
+  let fixture: ComponentFixture<HeaderComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ByuHeaderComponent],
+      imports: [HeaderComponent],
       providers: [
         {
           provide: AuthService,
@@ -25,7 +25,7 @@ describe('ByuHeaderComponent', () => {
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ByuHeaderComponent);
+    fixture = TestBed.createComponent(HeaderComponent);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('config', {
       title: 'Test Title',

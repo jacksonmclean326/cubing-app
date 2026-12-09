@@ -1,15 +1,15 @@
 import { RouterOutlet } from '@angular/router';
 import { Component, computed, inject, Signal } from '@angular/core';
-import { ByuFooterComponent } from '../../components/system/byu-footer/byu-footer.component';
+import { FooterComponent } from '../../components/system/footer/footer.component';
 import {
-  ByuHeaderComponent,
+  HeaderComponent,
   HeaderConfig,
-} from '../../components/system/byu-header/byu-header.component';
+} from '../../components/system/header/header.component';
 import { AuthService } from '../../services/auth/auth.service';
 
 @Component({
   selector: 'app-default-layout',
-  imports: [RouterOutlet, ByuHeaderComponent, ByuFooterComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent],
   templateUrl: './default.layout.html',
   styleUrl: './default.layout.scss',
 })

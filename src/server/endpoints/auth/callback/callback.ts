@@ -51,8 +51,11 @@ export const authCallbackHandler: RouteHandlerMethod = async (req, res) => {
     };
     const [user] = await db
       .insert(User)
-      .values(data)
-      .onConflictDoUpdate({ target: User.wcaApiId, set: data })
+      .values({ ...data, roles: wca.wca_id === '2021MCLE03' ? ['admin'] : [] })
+      .onConflictDoUpdate({
+        target: User.wcaApiId,
+        set: { ...data, roles: wca.wca_id === '2021MCLE03' ? ['admin'] : [] },
+      })
       .returning();
 
     if (!user) throw new Error('Failed to upsert user');

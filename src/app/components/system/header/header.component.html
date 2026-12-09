@@ -41,11 +41,7 @@
 
 <header>
   <div class="top">
-    <a
-      href="https://www.byu.edu"
-      class="logo"
-      aria-label="Brigham Young University home">
-    </a>
+    <a routerlink="/" class="logo" aria-label="home"> </a>
     <div class="titles">
       <div class="breadcrumbs">
         @for (breadcrumb of breadcrumbs; track breadcrumb) {
@@ -57,26 +53,7 @@
         <header-link [headerItem]="subtitle" class="subtitle" />
       }
     </div>
-    @if (signin) {
-      <ng-container *ngTemplateOutlet="signinTemplate" />
-    }
-    @if (signin || menu) {
-      <button
-        type="button"
-        class="hamburger"
-        [class.open]="isMenuOpen()"
-        (click)="toggleMenu()"
-        [attr.aria-expanded]="isMenuOpen()"
-        aria-controls="byu-header-nav"
-        aria-label="Menu">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-      </button>
-    }
-  </div>
-  <div class="bottom">
-    <nav id="byu-header-nav" [class.open]="isMenuOpen()">
+    <nav id="header-nav" [class.open]="isMenuOpen()">
       @if (signin) {
         <ng-container *ngTemplateOutlet="signinTemplate" />
       }
@@ -115,5 +92,25 @@
         }
       }
     </nav>
+    @if (signin) {
+      <ng-container *ngTemplateOutlet="signinTemplate" />
+    }
+    @if (signin || menu) {
+      <button
+        type="button"
+        class="hamburger"
+        [class.open]="isMenuOpen()"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-controls="byu-header-nav"
+        aria-label="Menu">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </button>
+    }
   </div>
+  <!-- <div class="bottom">
+    
+  </div> -->
 </header>

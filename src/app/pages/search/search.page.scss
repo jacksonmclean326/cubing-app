@@ -1,0 +1,6 @@
+@use '../../styles/colors.scss';
+
+host {
+  display: block;
+  background-color: colors.$primary-background;
+}

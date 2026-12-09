@@ -5,8 +5,8 @@ footer {
     'HCo Ringside Narrow SSm', 'Open Sans', Helvetica, Arial, sans-serif;
   font-weight: 400;
   font-size: 14px;
-  color: colors.$byu-accent-color;
-  background-color: colors.$byu-secondary-background;
+  color: colors.$accent-color;
+  background-color: colors.$secondary-background;
   text-align: center;
   padding: 10px 20px;
 }
@@ -24,15 +24,15 @@ a {
   }
 }
 
-.title {
-  font-family:
-    'HCo Ringside Narrow SSm Bold', 'Open Sans', Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: 5px;
-  margin-bottom: 18px;
+// .title {
+//   font-family:
+//     'HCo Ringside Narrow SSm Bold', 'Open Sans', Helvetica, Arial, sans-serif;
+//   font-weight: 700;
+//   font-size: 20px;
+//   letter-spacing: 5px;
+//   margin-bottom: 18px;
 
-  a:hover {
-    text-decoration: none;
-  }
-}
+//   a:hover {
+//     text-decoration: none;
+//   }
+// }

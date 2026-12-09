@@ -17,7 +17,7 @@ export class DefaultLayout {
   private readonly authService = inject(AuthService);
 
   readonly headerConfig: Signal<HeaderConfig> = computed(() => ({
-    title: 'Cubing App',
+    title: 'Speedcubing PB Tracker',
     menu: [
       { text: 'Home', path: '/' },
       { text: 'Search', path: '/search' },

@@ -7,7 +7,6 @@
 
 <ng-template #signinTemplate>
   <button class="signin" (click)="authenticated ? auth.logout() : auth.login()">
-    <span>{{ auth.wcaId() ?? auth.name() }}</span>
     <svg
       class="signin-icon"
       aria-hidden="true"
@@ -71,14 +70,24 @@
       @for (menuItem of menu; track menuItem.text) {
         @if (isMenuLink(menuItem)) {
           @if (isMenuLinkVisible(menuItem)) {
-            <header-link [headerItem]="menuItem" class="nav-item" />
+            <header-link
+              [headerItem]="menuItem"
+              class="nav-item"
+              [class.cube-cyan]="menuItem.text === 'Home'"
+              [class.cube-white]="menuItem.text === 'Search'"
+              [class.cube-yellow]="menuItem.text === 'My Profile'"
+              [class.cube-orange]="menuItem.text === 'Admin'" />
           }
         } @else {
           @if (isMenuDropdownVisible(menuItem)) {
             <div
               class="nav-item dropdown"
               [class.open]="openDropdown === menuItem"
-              [class.active]="isMenuDropdownActive(menuItem)">
+              [class.active]="isMenuDropdownActive(menuItem)"
+              [class.cube-cyan]="menuItem.text === 'Home'"
+              [class.cube-white]="menuItem.text === 'Search'"
+              [class.cube-yellow]="menuItem.text === 'My Profile'"
+              [class.cube-orange]="menuItem.text === 'Admin'">
               <button
                 type="button"
                 class="nav-item-content"
@@ -93,7 +102,11 @@
                       <header-link
                         [headerItem]="dropItem"
                         itemType="dropdown"
-                        class="dropdown-item" />
+                        class="dropdown-item"
+                        [class.cube-cyan]="dropItem.text === 'Home'"
+                        [class.cube-white]="dropItem.text === 'Search'"
+                        [class.cube-yellow]="dropItem.text === 'My Profile'"
+                        [class.cube-orange]="dropItem.text === 'Admin'" />
                     }
                   }
                 </div>
@@ -102,6 +115,8 @@
           }
         }
       }
+      <span>{{ auth.wcaId() ?? auth.name() }}</span>
+
       @if (signin) {
         <ng-container *ngTemplateOutlet="signinTemplate" />
       }

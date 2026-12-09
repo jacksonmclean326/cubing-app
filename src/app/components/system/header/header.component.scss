@@ -31,10 +31,19 @@
   align-items: center;
   gap: 10px;
   font-size: 16px;
-  color: colors.$accent-color;
+  color: colors.$header-text-color;
   cursor: pointer;
-  border: solid 1px colors.$accent-color;
-  border-radius: 8px;
+  border: 1px solid colors.$header-signin-border;
+  border-radius: 999px;
+  padding: 0.55em 0.9em;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+
+  &:hover {
+    border-color: colors.$cube-purple-highlight;
+    background-color: colors.$header-purple-hover;
+  }
 
   .signin-icon {
     display: flex;
@@ -50,7 +59,7 @@
 }
 
 header {
-  color: colors.$accent-color;
+  color: colors.$header-text-color;
   position: relative;
 
   --padding: 16px;
@@ -72,7 +81,18 @@ header {
   }
 
   .top {
-    background-color: colors.$secondary-background;
+    background-color: colors.$header-background;
+    border-top: 4px solid transparent;
+    border-image: linear-gradient(
+        90deg,
+        colors.$cube-cyan 0 16.66%,
+        colors.$header-text-color 16.66% 33.33%,
+        colors.$cube-yellow 33.33% 50%,
+        colors.$cube-orange 50% 66.66%,
+        colors.$cube-red 66.66% 83.33%,
+        colors.$cube-purple 83.33% 100%
+      )
+      1;
     display: flex;
     align-items: center;
     padding: var(--padding);
@@ -98,7 +118,7 @@ header {
       flex-direction: column;
       gap: var(--title-gap);
       padding-left: var(--padding);
-      border-left: 1px solid rgba(255, 255, 255, 0.25);
+      border-left: 1px solid colors.$header-divider;
       margin-right: auto;
 
       .breadcrumbs {
@@ -111,7 +131,7 @@ header {
 
           &:not(:last-child) {
             padding-right: 10px;
-            border-right: 1px solid rgba(255, 255, 255, 0.25);
+            border-right: 1px solid colors.$header-divider;
           }
         }
 
@@ -125,13 +145,16 @@ header {
   nav {
     display: flex;
     flex-direction: row;
-    box-shadow: 0px 3px 10px 0px rgba(204, 197, 197, 0.5);
-    background-color: colors.$accent-background;
+    border-bottom: 1px solid colors.$header-nav-divider;
+    background-color: colors.$header-nav-background;
     flex-wrap: wrap;
-    padding-left: calc(
-      var(--logo-width) + 2 * var(--logo-extra-padding) +
-        var(--padding) - var(--item-padding-inline)
-    );
+    padding-inline: 10px;
+
+    > span {
+      color: colors.$cube-red-highlight;
+      margin: auto;
+      padding-inline: 5px;
+    }
 
     > .signin {
       margin-left: auto;
@@ -142,11 +165,6 @@ header {
       display: block;
       transition: all 0.25s;
       text-decoration: none;
-
-      &:hover {
-        box-shadow: inset 0 -5px 0 0 colors.$secondary-color;
-        background-color: #f1f1f1;
-      }
 
       .nav-item-content {
         display: inline-block;
@@ -161,7 +179,7 @@ header {
         position: relative;
 
         &.active {
-          box-shadow: inset 0 -5px 0 0 colors.$secondary-color;
+          box-shadow: inset 0 -2px 0 0 colors.$cube-cyan-highlight;
         }
 
         .nav-item-content {
@@ -199,25 +217,69 @@ header {
 
         .dropdown-item-menu {
           position: absolute;
-          background: colors.$primary-background;
+          background: colors.$header-nav-background;
           z-index: 1000;
           top: calc(100% - 5px);
           padding: 0;
           width: max-content;
-          box-shadow: 0px 3px 3px 0px rgba(204, 197, 197, 0.75);
+          border: 1px solid colors.$header-dropdown-border;
+          border-radius: 0 0 8px 8px;
+          box-shadow: 0 12px 28px colors.$header-dropdown-shadow;
 
           .dropdown-item {
             &:hover {
-              background-color: #f1f1f1;
+              background-color: colors.$header-dropdown-hover;
             }
           }
         }
       }
     }
+
+    .dropdown.cube-cyan:hover,
+    .dropdown.cube-cyan.active,
+    .dropdown.cube-cyan.open {
+      box-shadow: inset 0 -2px 0 0 colors.$cube-cyan-highlight;
+      .nav-item-content:hover,
+      &.active .nav-item-content,
+      &.open .nav-item-content {
+        color: colors.$cube-cyan-highlight;
+      }
+    }
+
+    .dropdown.cube-orange:hover,
+    .dropdown.cube-orange.active,
+    .dropdown.cube-orange.open {
+      box-shadow: inset 0 -2px 0 0 colors.$cube-orange-highlight;
+      .nav-item-content:hover,
+      &.active .nav-item-content,
+      &.open .nav-item-content {
+        color: colors.$cube-orange-highlight;
+      }
+    }
+
+    .dropdown.cube-purple:hover,
+    .dropdown.cube-purple.active,
+    .dropdown.cube-purple.open {
+      box-shadow: inset 0 -2px 0 0 colors.$cube-purple-highlight;
+      .nav-item-content:hover,
+      &.active .nav-item-content,
+      &.open .nav-item-content {
+        color: colors.$cube-purple-highlight;
+      }
+    }
+
+    .dropdown.cube-red:hover,
+    .dropdown.cube-red.active,
+    .dropdown.cube-red.open {
+      box-shadow: inset 0 -2px 0 0 colors.$cube-red-highlight;
+      .nav-item-content:hover,
+      &.active .nav-item-content,
+      &.open .nav-item-content {
+        color: colors.$cube-red-highlight;
+      }
+    }
   }
 }
-// }
-
 @container header-container (width <= 800px) {
   header {
     --padding: 12px;
@@ -241,7 +303,7 @@ header {
           display: block;
           width: var(--width);
           height: var(--height);
-          background-color: colors.$accent-color;
+          background-color: colors.$header-text-color;
 
           transition: all 200ms ease;
 
@@ -266,10 +328,6 @@ header {
       }
     }
 
-    // .bottom {
-    //   position: absolute;
-    //   width: 100%;
-
     nav {
       display: none;
       flex-direction: column;
@@ -288,7 +346,7 @@ header {
 
       .nav-item {
         &:hover {
-          box-shadow: inset 5px 0 0 0 colors.$secondary-color;
+          box-shadow: inset 3px 0 0 0 colors.$cube-cyan-highlight;
         }
 
         &.dropdown {
@@ -307,7 +365,6 @@ header {
           }
         }
       }
-      // }
     }
   }
 }

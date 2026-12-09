@@ -5,10 +5,20 @@ footer {
     'HCo Ringside Narrow SSm', 'Open Sans', Helvetica, Arial, sans-serif;
   font-weight: 400;
   font-size: 14px;
-  color: colors.$accent-color;
-  background-color: colors.$secondary-background;
+  color: colors.$footer-text-color;
+  background-color: colors.$header-background;
   text-align: center;
-  padding: 10px 20px;
+  padding: 16px 20px;
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      colors.$cube-cyan 0 16.66%,
+      colors.$header-text-color 16.66% 33.33%,
+      colors.$cube-yellow 33.33% 50%,
+      colors.$cube-orange 50% 66.66%,
+      colors.$cube-red 66.66% 83.33%,
+      colors.$cube-purple 83.33% 100%
+    ) 1;
 }
 
 p {
@@ -17,22 +27,10 @@ p {
 
 a {
   text-decoration: none;
-  color: inherit;
+  color: colors.$header-link-color;
+  transition: color 160ms ease;
 
   &:hover {
-    text-decoration: underline;
+    color: colors.$cube-cyan-highlight;
   }
 }
-
-// .title {
-//   font-family:
-//     'HCo Ringside Narrow SSm Bold', 'Open Sans', Helvetica, Arial, sans-serif;
-//   font-weight: 700;
-//   font-size: 20px;
-//   letter-spacing: 5px;
-//   margin-bottom: 18px;
-
-//   a:hover {
-//     text-decoration: none;
-//   }
-// }

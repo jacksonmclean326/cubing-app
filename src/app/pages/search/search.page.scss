@@ -1,6 +1,8 @@
 @use '../../styles/colors.scss';
 
-host {
-  display: block;
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   background-color: colors.$primary-background;
 }

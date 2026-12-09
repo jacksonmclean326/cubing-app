@@ -53,10 +53,21 @@
         <header-link [headerItem]="subtitle" class="subtitle" />
       }
     </div>
+    @if (signin || menu) {
+      <button
+        type="button"
+        class="hamburger"
+        [class.open]="isMenuOpen()"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-controls="header-nav"
+        aria-label="Menu">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </button>
+    }
     <nav id="header-nav" [class.open]="isMenuOpen()">
-      @if (signin) {
-        <ng-container *ngTemplateOutlet="signinTemplate" />
-      }
       @for (menuItem of menu; track menuItem.text) {
         @if (isMenuLink(menuItem)) {
           @if (isMenuLinkVisible(menuItem)) {
@@ -91,26 +102,9 @@
           }
         }
       }
+      @if (signin) {
+        <ng-container *ngTemplateOutlet="signinTemplate" />
+      }
     </nav>
-    @if (signin) {
-      <ng-container *ngTemplateOutlet="signinTemplate" />
-    }
-    @if (signin || menu) {
-      <button
-        type="button"
-        class="hamburger"
-        [class.open]="isMenuOpen()"
-        (click)="toggleMenu()"
-        [attr.aria-expanded]="isMenuOpen()"
-        aria-controls="byu-header-nav"
-        aria-label="Menu">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-      </button>
-    }
   </div>
-  <!-- <div class="bottom">
-    
-  </div> -->
 </header>

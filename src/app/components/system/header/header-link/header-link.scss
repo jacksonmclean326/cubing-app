@@ -32,10 +32,10 @@
     padding: var(--item-padding);
     font-size: 16px;
     text-decoration: none;
-    color: colors.$secondary-background;
+    color: colors.$alternate-background;
 
     &.active {
-      box-shadow: inset 0 -5px 0 0 colors.$secondary-background;
+      box-shadow: inset 0 -5px 0 0 colors.$alternate-background;
     }
   }
 

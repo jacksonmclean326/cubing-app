@@ -1,1 +1,60 @@
-<p>saech page works!</p>
+<mat-form-field appearance="outline">
+  <mat-icon matIconPrefix>search</mat-icon>
+  <input
+    matInput
+    [(ngModel)]="name"
+    placeholder="search by name or wca id..." />
+</mat-form-field>
+
+@if (name() !== '') {
+  <mat-table [dataSource]="personsResource.value() ?? []">
+    <!-- Thumbnail Column -->
+    <ng-container matColumnDef="thumbnail">
+      <mat-header-cell *matHeaderCellDef />
+      <mat-cell *matCellDef="let person">
+        <img
+          [src]="person.thumbUrl ?? '/profile.png'"
+          alt="profile thumbnail" />
+      </mat-cell>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="name">
+      <mat-header-cell *matHeaderCellDef> Name </mat-header-cell>
+      <mat-cell *matCellDef="let person"> {{ person.name }} </mat-cell>
+    </ng-container>
+
+    <!-- WcaId Column -->
+    <ng-container matColumnDef="wcaId">
+      <mat-header-cell *matHeaderCellDef> WCA ID </mat-header-cell>
+      <mat-cell *matCellDef="let person"> {{ person.wcaId }} </mat-cell>
+    </ng-container>
+
+    <!-- Actions Column -->
+    <ng-container matColumnDef="actions">
+      <mat-header-cell *matHeaderCellDef> View </mat-header-cell>
+      <mat-cell *matCellDef="let person">
+        <a matButton [routerLink]="`/profile/${person.id}`"
+          >View Profile <mat-icon iconPositionEnd>arrow_forward</mat-icon></a
+        >
+        <a matButton [href]="person.url"
+          >Official Profile
+          <mat-icon iconPositionEnd>arrow_forward</mat-icon></a
+        >
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row
+      *matHeaderRowDef="['thumbnail', 'name', 'wcaId', 'actions']" />
+    <mat-row
+      *matRowDef="
+        let row;
+        columns: ['thumbnail', 'name', 'wcaId', 'actions']
+      " />
+    <span class="italics" *matNoDataRow
+      >No Profiles found that match the given search term</span
+    >
+  </mat-table>
+} @else {
+  <h1 class="small-title">Search for a profile by name or WCA ID</h1>
+}

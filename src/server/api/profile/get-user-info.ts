@@ -31,6 +31,7 @@ export const getUserInfo = publicProcedure
     const [user] = await db
       .select({
         id: User.id,
+        isPublic: User.isPublic,
         wcaId: User.wcaId,
         wcaApiId: User.wcaApiId,
         name: User.name,
@@ -45,7 +46,8 @@ export const getUserInfo = publicProcedure
       .where(eq(User.id, opts.input.userId));
 
     if (!user) throw new TRPCError({ code: 'NOT_FOUND' });
-
+    if (!user.isPublic && user.id !== opts.ctx.userId)
+      throw new TRPCError({ code: 'FORBIDDEN' });
     if (user.wcaId) {
       let raw: unknown;
       try {

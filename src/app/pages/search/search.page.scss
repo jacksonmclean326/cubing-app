@@ -1,8 +1,52 @@
 @use '../../styles/colors.scss';
+@use '@angular/material' as mat;
 
 :host {
   display: flex;
   flex: 1;
   flex-direction: column;
   background-color: colors.$primary-background;
+  padding: 50px;
+  gap: 10px;
+
+  @include mat.table-overrides(
+    (
+      row-item-label-text-color: colors.$cube-orange,
+      header-headline-color: colors.$cube-cyan-highlight,
+      row-item-outline-color: colors.$cube-white-highlight,
+    )
+  );
+
+  @include mat.form-field-overrides(
+    (
+      outlined-input-text-color: colors.$accent-color,
+      outlined-hover-outline-color: var(--mat-sys-outline),
+      outlined-container-shape: 5px,
+    )
+  );
+
+  @include mat.button-overrides(
+    (
+      text-label-text-color: colors.$cube-purple,
+    )
+  );
+}
+
+img {
+  height: 35px;
+  width: 35px;
+}
+
+mat-cell {
+  padding-block: 5px;
+}
+
+.mat-column-thumbnail {
+  flex: 0.5;
+}
+
+.no-data-row {
+  display: block;
+  padding: 16px;
+  text-align: center;
 }

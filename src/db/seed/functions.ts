@@ -16,6 +16,7 @@ export async function createUsers() {
       wcaApiId: 2,
       url: 'https://www.worldcubeassociation.org/persons/2021MCLE03',
       roles: ['admin'],
+      isPublic: true,
     })
     .returning();
 
@@ -23,6 +24,8 @@ export async function createUsers() {
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     userId: user!.id,
     url: 'https://avatars.worldcubeassociation.org/zg7kxvdb3lejj9ifvxehloe1rs1b',
+    thumbUrl:
+      'https://avatars.worldcubeassociation.org/zg7kxvdb3lejj9ifvxehloe1rs1b',
   });
 
   const [zemdegs] = await db
@@ -31,6 +34,7 @@ export async function createUsers() {
       name: 'Feliks Zemdegs',
       wcaId: '2009ZEMD01',
       wcaApiId: 1,
+      isPublic: true,
       url: 'https://www.worldcubeassociation.org/persons/2009ZEMD01',
     })
     .returning();

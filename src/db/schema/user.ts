@@ -4,6 +4,7 @@ import {
   text,
   timestamp,
   integer,
+  boolean,
 } from 'drizzle-orm/pg-core';
 import { tableDefault } from './default';
 
@@ -18,6 +19,7 @@ export type Permission = (typeof permissionEnum.enumValues)[number];
 export const User = snakeCase.table('user', {
   ...tableDefault,
 
+  isPublic: boolean().notNull().default(false),
   lastLogin: timestamp({ precision: 3 }),
   roles: roleEnum().array().default([]).notNull(),
   permissions: permissionEnum().array().default([]).notNull(),

@@ -1,0 +1,23 @@
+@use 'colors';
+
+.title {
+  color: colors.$cube-red;
+  font-size: 100px;
+  font-weight: 550;
+}
+
+.small-title {
+  color: colors.$cube-red;
+  font-size: 50px;
+  font-weight: 550;
+}
+
+.body-text {
+  color: colors.$accent-color;
+  font-size: 30px;
+}
+
+.italics {
+  font-style: italic;
+  color: colors.$header-muted-color;
+}

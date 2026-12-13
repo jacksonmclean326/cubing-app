@@ -2,7 +2,37 @@
 
 :host {
   display: flex;
-  flex: 1;
   flex-direction: column;
+  flex: 1;
+  padding: 50px;
   background-color: colors.$primary-background;
+}
+
+h2 {
+  margin-inline: auto;
+  margin-bottom: 50px;
+}
+
+.main {
+  display: flex;
+  // flex-wrap: wrap;
+  gap: 25px;
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 5px 5px 10px -1px colors.$cube-yellow-highlight;
+    background-color: colors.$accent-color;
+  }
+}
+
+img {
+  max-width: 25dvw;
+}
+
+.body-text {
+  color: colors.$cube-cyan;
 }
